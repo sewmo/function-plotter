@@ -1,33 +1,57 @@
-# Description
-A minimalistic 500-line function plotter built in C with the SDL2 framework and the TinyExpr library.
+# function-plotter
 
-# Specifications
-This project was built with the **Simple DirectMedia Layer** framework (SDL2).  
-It utilizes the **TinyExpr** library for expression parsing, compiling and evaluating. Link to the library here: [TinyExpr](https://github.com/codeplea/tinyexpr?tab=readme-ov-file).  
-The user is able to provide an expression to plot, and the color utilized in **plotting**.  
-**Zooming** is controlled via the mouse scrollwheel or via the arrow keys for zooming in or out.  
-**Camera movement** is controlled via the **WASD** keys, allowing the user to navigate the visible domain of the function.  
-Holding click displays the cursor's world-space **x** coordinate and the evaluated function value **f(x)** at that point.  
+A minimal function plotter in about 500 lines of C, with SDL2 and TinyExpr.
 
-# Dependencies
-**SDL2**     - Simple DirectMedia Layer framework for graphics rendering.  
-**SDL2_ttf** - For TTF font loading and rendering.  
-**TinyExpr** - For expression parsing, compiling and evaluating.  
+**Created:** 15 February 2026 or earlier  
+**Last changed:** 16 February 2026
 
-# Controls
-**Q:** Exit Program  
-**Scroll Wheel:** Zoom In / Zoom Out  
-**↑:** Zoom In (+10 snap)  
-**↓:** Zoom Out (-10 snap)  
-**W:** Move Up  
-**A:** Move Left  
-**S:** Move Down  
-**D:** Move Right  
-**Click / Hold:** Sample a domain value and display f(x) for that value  
+![A function plotted in the window](preview.png)
 
-# Installation
-Download the .ZIP file, extract it, and run the 'plot' executable, providing the necessary parameters.  
+This screenshot is from an early version, where the signs on the y axis were swapped. That has been fixed.
 
-# Preview
-<img width="795" height="832" alt="image" src="https://github.com/user-attachments/assets/8dddff2a-5111-436f-9a4e-f831a59c6326" />
+## About
 
+Give it an expression, and it draws the graph. You can move around, zoom in and out, and hold the mouse button to read the value of f(x) at any point.
+
+## Tools and libraries
+
+- GCC
+- [SDL2](https://www.libsdl.org) for the graphics
+- SDL2_ttf for the text
+- [TinyExpr](https://github.com/codeplea/tinyexpr) to read and calculate the expressions (included)
+
+## Building
+
+On Windows, you can download the repository as a ZIP file and extract it. It includes `plot.exe`.
+
+On Linux, install SDL2 and SDL2_ttf and run:
+
+```
+gcc src/main.c src/tinyexpr.c -o plot -lSDL2 -lSDL2_ttf -lm
+```
+
+## Usage
+
+Run it from the project folder, because it loads its font from `assets/`:
+
+```
+$ ./plot "sin(x) * 2" "RED"
+```
+
+The colour is optional. It can be `BLUE`, `RED`, `GREEN`, `BLACK` or `YELLOW`.
+
+| Input | Action |
+|---|---|
+| W, A, S, D | Move |
+| Scroll wheel | Zoom |
+| Up, Down | Zoom in larger steps |
+| Hold click | Show x and f(x) at the mouse |
+| Q | Quit |
+
+## Credits
+
+TinyExpr is by Lewis Van Winkle, under the zlib license.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This doesn't cover TinyExpr.
